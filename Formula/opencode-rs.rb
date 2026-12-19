@@ -18,12 +18,9 @@ class OpencodeRs < Formula
     end
   end
   def install
-    root = Dir["opencode-rs-v*-*"].find { |path| File.directory?(path) }
-    odie "Missing release archive directory" unless root
-    cd root do
-      bin.install "opencode-rs", "opencode-rs-codemode-bun-worker", "opencode-rs-bun-fetch-worker"
-      pkgshare.install "LICENSE", "LICENSE-opencode"
-    end
+    # Homebrew strips the archive's single top-level directory automatically.
+    bin.install "opencode-rs", "opencode-rs-codemode-bun-worker", "opencode-rs-bun-fetch-worker"
+    pkgshare.install "LICENSE", "LICENSE-opencode"
   end
   test do
     system bin/"opencode-rs", "--version"

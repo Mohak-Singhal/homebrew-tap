@@ -1,28 +1,30 @@
-# Signed v2.6.3-rs.1 release, verified checksums.
 class OpencodeRs < Formula
   desc "Independent Rust port of OpenCode"
   homepage "https://opencode-rs.github.io/"
-  version "2.6.3-rs.1"
+  version "2.6.3-rs.2"
   license "MIT"
   on_macos do
     on_arm do
-      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.1/opencode-rs-v2.6.3-rs.1-darwin-arm64.tar.gz"
-      sha256 "c366bcebd58a1720024faeea3aadd9831c44963603f53299f1ab5efc161c01c8"
+      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.2/opencode-rs-v2.6.3-rs.2-darwin-arm64.tar.gz"
+      sha256 "54629ed04ebeb4e43bd384fe0e753828fc173d9edc155d2a0693777b65f69277"
     end
   end
-  # A Homebrew tap formula; requires a published GitHub release.
   on_linux do
     on_intel do
-      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.1/opencode-rs-v2.6.3-rs.1-linux-x64.tar.gz"
-      sha256 "894c67081149b7ab94c2b445ea3d75ef57462d0e96331bb02ee41d2bb9e58ed5"
+      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.2/opencode-rs-v2.6.3-rs.2-linux-x64.tar.gz"
+      sha256 "0e50c8a770da286f28bd1d914b9fec41cd4b8e8b079441730b7de443c745f6b7"
     end
   end
   def install
-    # Homebrew strips the archive's single top-level directory automatically.
-    bin.install "opencode-rs", "opencode-rs-codemode-bun-worker", "opencode-rs-bun-fetch-worker"
-    pkgshare.install "LICENSE", "LICENSE-opencode"
+    # Homebrew strips a single top-level archive directory; tolerate both
+    # layouts (files at buildpath root, or still inside the named folder).
+    root = Dir["opencode-rs-v*-*"].find { |path| File.directory?(path) }
+    cd(root || ".") do
+      bin.install "opencode-rs", "opencode-rs-codemode-bun-worker", "opencode-rs-bun-fetch-worker"
+      pkgshare.install "LICENSE", "LICENSE-opencode"
+    end
   end
   test do
-    system bin/"opencode-rs", "--version"
+    assert_match "opencode-rs v2.6.3-rs.2", shell_output("#{bin}/opencode-rs --version")
   end
 end

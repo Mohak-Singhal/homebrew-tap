@@ -1,18 +1,18 @@
 class OpencodeRs < Formula
   desc "Independent Rust port of OpenCode"
   homepage "https://opencode-rs.github.io/"
-  version "2.6.3-rs.2"
+  version "2.6.3-rs.3"
   license "MIT"
   on_macos do
     on_arm do
-      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.2/opencode-rs-v2.6.3-rs.2-darwin-arm64.tar.gz"
-      sha256 "54629ed04ebeb4e43bd384fe0e753828fc173d9edc155d2a0693777b65f69277"
+      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.3/opencode-rs-v2.6.3-rs.3-darwin-arm64.tar.gz"
+      sha256 "2d06d8ee2b13f08bd8cbc4f3c2991411d4266f8365173cc544c5e8a731784230"
     end
   end
   on_linux do
     on_intel do
-      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.2/opencode-rs-v2.6.3-rs.2-linux-x64.tar.gz"
-      sha256 "0e50c8a770da286f28bd1d914b9fec41cd4b8e8b079441730b7de443c745f6b7"
+      url "https://github.com/Mohak-Singhal/opencode-rust/releases/download/v2.6.3-rs.3/opencode-rs-v2.6.3-rs.3-linux-x64.tar.gz"
+      sha256 "37018a8caf698233544761f1dfe3fc995db7a79ada8ce6c9745f0433d963081a"
     end
   end
   def install
@@ -25,6 +25,6 @@ class OpencodeRs < Formula
     end
   end
   test do
-    assert_match "opencode-rs v2.6.3-rs.2", shell_output("#{bin}/opencode-rs --version")
+    assert_match "opencode-rs v2.6.3-rs.3", shell_output("#{bin}/opencode-rs --version")
   end
 end

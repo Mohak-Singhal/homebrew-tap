@@ -25,6 +25,6 @@ class OpencodeRs < Formula
     end
   end
   test do
-    system bin/"opencode-rs", "--version"
+    assert_match "opencode-rs v2.6.7-rs.1", shell_output("#{bin}/opencode-rs --version")
   end
 end
